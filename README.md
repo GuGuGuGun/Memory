@@ -4,7 +4,7 @@ Memory 是一个面向 Coding Agent 的本地优先 MCP 记忆系统。
 
 它的目标不是把整个代码库粗暴塞进上下文，而是通过“语义检索 + 代码骨架 + 依赖图谱 + 按需源码读取”这条分层链路，让 Agent 用更低的 Token 成本获得更精准的代码上下文。
 
-当前版本：`0.7.1`
+当前版本：`0.1.0`
 
 ## 项目定位
 
@@ -23,7 +23,7 @@ Memory 通过 4 个核心 MCP Tool，把“先定位、再勘探、再评估影�
 ## 核心特性
 
 - 本地优先：所有核心能力都围绕本地运行设计，不依赖外部 API
-- MCP 标准接入：以 stdio MCP Server 方式暴露能力，便于接入不同 Agent
+- MCP 标准接入：以MCP Server 方式暴露能力，便于接入不同 Agent
 - 双轨记忆：同时维护 Tree Memory 和 Graph Memory
 - 增量同步：支持基于文件变更的增量解析与索引刷新
 - 显式降级：索引缺失、解析失败、快照损坏时不会静默失败
@@ -34,8 +34,6 @@ Memory 通过 4 个核心 MCP Tool，把“先定位、再勘探、再评估影�
 ![system_image](./images/system_image.png)
 
 ## 当前能力范围
-
-当前仓库已完成 Phase 0 到 Phase 7，核心能力包括：
 
 - Python `src/` 包结构与测试基础设施
 - Tree / Graph / Vector 存储适配层
@@ -86,7 +84,7 @@ print(payload)
 ```
 
 ## 在 MCP Client 中接入
-"更推荐使用uv进行 (xd)"
+更推荐使用uv进行 (xd)
 示例配置：
 ```json
 {
@@ -165,34 +163,6 @@ Memory/
 └── LICENSE
 ```
 
-## 测试与验证
-
-运行完整测试：
-
-```bash
-pytest
-```
-
-如果你准备参与开发，也建议补充阅读：
-
-- [贡献指南](./CONTRIBUTING.md)
-- [更新记录](./CHANGELOG.md)
-- [支持说明](./SUPPORT.md)
-- [安全策略](./SECURITY.md)
-
-当前仓库已覆盖：
-
-- 存储适配层测试
-- 核心编排测试
-- Skill 契约测试
-- 启动链路测试
-- Phase 7 验证测试
-- Phase 7 基准测试
-
-其中：
-
-- `tests/test_phase7_validation.py` 用于验证初始化、增量更新与查询链路
-- `tests/test_phase7_benchmarks.py` 用于验证 `search_index`、`get_skeleton`、`get_dependency` 三条热路径的基准表现
 
 ## 性能与可靠性说明
 
@@ -212,20 +182,10 @@ pytest
 
 如果你要的是完整的云端知识库、远程向量服务，或者多语言全量生产级索引平台，这个仓库当前并不是那类产品定位。
 
-## 路线提示
-
-当前版本已经完成 MVP 收口，但后续仍可以继续演进，例如：
-
-- watcher 生命周期托管
-- 更完整的多语言解析支持
-- 更细粒度的性能观测与基准报告
-- 持久化 schema 迁移策略
 
 ## 贡献
 
 欢迎通过 Issue 或 Pull Request 参与改进。
-
-开始贡献前，建议先阅读 [CONTRIBUTING.md](./CONTRIBUTING.md) 与 [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)。
 
 提交改动时，建议同时关注：
 
