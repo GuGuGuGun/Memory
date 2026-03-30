@@ -84,19 +84,25 @@ print(payload)
 ## 在 MCP Client 中接入
 "更推荐使用uv进行 (xd)"
 示例配置：
-
 ```json
 {
   "mcpServers": {
     "memory": {
-      "command": "python",
-      "args": ["-m", "memory.server"],
-      "cwd": "/path/to/Memory"
+      "type": "local",
+      "command": [
+        "uv",
+        "--directory",
+        "path/memory",
+        "run",
+        "-m",
+        "memory.server"
+      ],
+      "enabled": true
     }
   }
 }
 ```
-
+将path/memory换为实际memory mcp位置
 如果你的客户端配置格式和上面的 `mcpServers` 示例不完全一致，优先复用相同的 `command` / `args` / `cwd` 语义，再按客户端自身配置 schema 适配。
 ## 安装配套skill
 
