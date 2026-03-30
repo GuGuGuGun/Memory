@@ -31,7 +31,7 @@ Memory 通过 4 个核心 MCP Tool，把“先定位、再勘探、再评估影�
 
 ## 系统图
 
-![system_image](.\images\system_image.png)
+![system_image](./images/system_image.png)
 
 ## 当前能力范围
 
